@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pronóstico de series de tiempo — presentación del proyecto</title><style>
+:root{--bg:#f6f5f1;--ink:#1b1f2a;--muted:#555b66;--line:#d9d6cc;--card:#fff;--acc:#0f6b5c;--acc2:#c2410c;--fe:#2d56c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+header h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:14px}
+section{margin-top:44px}
+h2{font-size:24px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.lanes{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:18px;align-items:start}
+.lane h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.node{display:block;width:100%;text-align:left;border:1.5px solid var(--ink);background:var(--bg);border-radius:10px;padding:10px 12px;margin:0 0 10px;font:inherit;cursor:pointer}
+.node strong{display:block;font-size:15px}
+.node span{display:block;font-size:13px;color:var(--muted)}
+.node:hover,.node:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:1px}
+.node[aria-pressed="true"]{background:#e3f1ec;border-color:var(--acc)}
+.node.fe{border-left:6px solid var(--fe)}.node.be{border-left:6px solid var(--acc)}.node.ext{border-left:6px solid var(--acc2)}
+.flow{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.detail{margin-top:8px;border-top:1px solid var(--line);padding-top:16px;min-height:120px}
+.detail h3{margin:0 0 6px}.detail ul{margin:8px 0 0;padding-left:20px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.io{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+pre{margin:8px 0 0;background:#1b1f2a;color:#e8e6df;border-radius:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efede6;font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.tablebox{overflow-x:auto;border-radius:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.figs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.figs img{width:100%;height:auto;display:block;border-radius:8px}
+.figs figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:760px){.lanes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="tag">Proyecto de ML · Series de tiempo</span>
+<h1>Pronóstico de series de tiempo</h1>
+<p class="lead">Compara SARIMA, Prophet y un baseline naive-estacional sobre Air Passengers con validación temporal correcta: split cronológico y walk-forward, sin fuga de datos.</p>
+<ul class="chips"><li>Python</li><li>pandas</li><li>statsmodels (SARIMA)</li><li>pmdarima</li><li>Prophet</li><li>scikit-learn</li><li>matplotlib</li></ul>
+</header>
+<section>
+<h2>Qué hace</h2>
+<div class="grid3">
+<div class="card"><h3>Validación sin fuga de datos</h3><p>El test son siempre los últimos meses; nunca se mezcla el orden temporal.</p></div>
+<div class="card"><h3>Tres modelos comparados</h3><p>SARIMA con orden automático, Prophet y un baseline que repite la temporada anterior.</p></div>
+<div class="card"><h3>Walk-forward</h3><p>Reentrena paso a paso y mide cómo crece el error con el horizonte de pronóstico.</p></div>
+</div>
+</section>
+<section>
+<h2>Cómo está construido</h2>
+<p class="sub">Haz clic en un bloque para ver qué hace, qué recibe y qué entrega.</p>
+<div class="diagram">
+<div class="lanes">
+<div class="lane">
+<h4>Entrada</h4>
+<button class="node ext" data-id="serie"><strong>Air Passengers</strong><span>144 meses, 1949-1960</span></button>
+</div>
+<div class="lane">
+<h4>Pipeline (src/)</h4>
+<button class="node be" data-id="data"><strong>data_processing.py</strong><span>carga, ADF y split</span></button>
+<button class="node be" data-id="models"><strong>models.py</strong><span>SARIMA, Prophet, naive</span></button>
+<button class="node be" data-id="evaluate"><strong>evaluate.py</strong><span>MAE, RMSE, MAPE y gráficas</span></button>
+<button class="node be" data-id="run"><strong>run_pipeline.py</strong><span>todo de punta a punta</span></button>
+</div>
+<div class="lane">
+<h4>Salidas</h4>
+<button class="node fe" data-id="metrics"><strong>summary_metrics.json</strong><span>métricas finales</span></button>
+<button class="node fe" data-id="figs"><strong>results/figuras/</strong><span>4 gráficas</span></button>
+</div>
+</div>
+<p class="flow">Flujo: serie → data_processing.py → models.py → evaluate.py → results/ (JSON y gráficas)</p>
+<div class="legend"><span><i style="background:var(--fe)"></i>Interfaz</span><span><i style="background:var(--acc)"></i>Código del proyecto</span><span><i style="background:var(--acc2)"></i>Datos o servicio externo</span></div>
+<div class="detail" id="detail" aria-live="polite">
+<h3>Elige un bloque</h3>
+<p class="sub">El detalle aparece aquí, con enlace al código fuente.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Entra y sale</h2>
+<div class="io">
+<div class="card">
+<h3>Entrada: serie mensual</h3>
+<p>Primeros meses de Air Passengers (miles de pasajeros):</p>
+<pre>Month      Passengers
+1949-01    112
+1949-02    118
+1949-03    132
+1949-04    129</pre>
+</div>
+<div class="card">
+<h3>Salida: métricas</h3>
+<p>Extracto de results/summary_metrics.json:</p>
+<pre>{
+  &quot;sarima_order&quot;: [1, 1, 0],
+  &quot;sarima_seasonal_order&quot;: [0, 1, 0, 12],
+  &quot;sarima_metrics&quot;: {&quot;MAE&quot;: 28.57, &quot;RMSE&quot;: 35.10, &quot;MAPE&quot;: 6.13}
+}</pre>
+</div>
+</div>
+</section>
+<section>
+<h2>Resultados</h2>
+<p class="sub">Holdout cronológico de 29 meses (valores de results/summary_metrics.json).</p>
+<div class="tablebox"><table>
+<thead><tr><th>Modelo</th><th>MAE</th><th>RMSE</th><th>MAPE</th></tr></thead>
+<tbody>
+<tr><td>SARIMA (1,1,0)(0,1,0,12)</td><td>28.57</td><td>35.10</td><td>6.13 %</td></tr>
+<tr><td>Prophet</td><td>33.90</td><td>41.33</td><td>7.72 %</td></tr>
+<tr><td>Naive-estacional</td><td>64.76</td><td>75.23</td><td>14.04 %</td></tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2>Gráficas</h2>
+<div class="figs">
+<figure><img src="../results/figuras/sarima_vs_actual.png" alt="SARIMA frente a la serie real" loading="lazy"><figcaption>SARIMA frente a la serie real</figcaption></figure>
+<figure><img src="../results/figuras/error_by_horizon.png" alt="Error del walk-forward según el horizonte" loading="lazy"><figcaption>Error del walk-forward según el horizonte</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Correrlo</h2>
+<pre>python -m venv venv
+venv\Scripts\pip install -r requirements.txt
+venv\Scripts\python src\run_pipeline.py</pre>
+<p class="sub" style="margin-top:12px">Diseño interno en <a href="https://github.com/cterry009/time-series-forecasting/blob/HEAD/docs/ARQUITECTURA.md">ARQUITECTURA.md</a> · <a href="https://github.com/cterry009/time-series-forecasting">repositorio</a></p>
+</section>
+<footer>Cristian Peña · Licencia MIT</footer>
+</div>
+<script>
+var SRC = "https://github.com/cterry009/time-series-forecasting/blob/HEAD/";
+var NODES = {"serie": {"t": "Air Passengers", "f": "data/README.md", "d": "Serie mensual de pasajeros de aerolíneas internacionales, con tendencia y estacionalidad anual. Viene embebida en el código: no necesita descarga.", "i": "—", "o": "pd.Series indexada por mes"}, "data": {"t": "data_processing.py", "f": "src/data_processing.py", "d": "load_series() arma la serie, check_stationarity() corre el test de Dickey-Fuller aumentado y chronological_split() separa el último 20 % como test.", "i": "Serie completa", "o": "train y test en orden cronológico"}, "models": {"t": "models.py", "f": "src/models.py", "d": "train_sarima() elige el orden con auto_arima si está disponible; train_prophet() y naive_seasonal_forecast() dan las otras dos predicciones; walk_forward_validation() reentrena con ventana expansiva.", "i": "Serie de entrenamiento", "o": "Pronósticos y resultados por horizonte"}, "evaluate": {"t": "evaluate.py", "f": "src/evaluate.py", "d": "compute_metrics() calcula MAE, RMSE y MAPE; dos funciones dibujan pronóstico vs. real y el error por horizonte.", "i": "Valores reales y pronosticados", "o": "Diccionario de métricas y PNG"}, "run": {"t": "run_pipeline.py", "f": "src/run_pipeline.py", "d": "Encadena todo: carga, estacionariedad, split, los tres modelos, walk-forward, métricas y gráficas.", "i": "—", "o": "results/"}, "metrics": {"t": "summary_metrics.json", "f": "results/summary_metrics.json", "d": "Orden SARIMA elegido, métricas de cada modelo y MAE promedio por horizonte del walk-forward.", "i": "Métricas calculadas", "o": "JSON"}, "figs": {"t": "results/figuras/", "f": "results/figuras/error_by_horizon.png", "d": "Pronóstico vs. real de cada modelo y error por horizonte.", "i": "Pronósticos", "o": "PNG"}};
+var buttons = document.querySelectorAll('.node');
+var detail = document.getElementById('detail');
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+buttons.forEach(function(b){
+  b.setAttribute('aria-pressed','false');
+  b.addEventListener('click', function(){
+    var n = NODES[b.dataset.id];
+    buttons.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    var link = n.f ? '<p><a href="'+SRC+n.f+'" target="_blank" rel="noopener">Ver el código: '+esc(n.f)+'</a></p>' : '';
+    detail.innerHTML = '<h3>'+esc(n.t)+'</h3><p>'+esc(n.d)+'</p><ul><li><strong>Recibe:</strong> '+esc(n.i)+'</li><li><strong>Entrega:</strong> '+esc(n.o)+'</li></ul>'+link;
+  });
+});
+</script>
+</body>
+</html>

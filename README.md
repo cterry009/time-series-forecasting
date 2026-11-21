@@ -1,5 +1,7 @@
 # time-series-forecasting
 
+[![CI](https://github.com/cterry009/time-series-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/cterry009/time-series-forecasting/actions/workflows/ci.yml)
+
 Forecasting de series de tiempo con **validación temporal correcta** (sin data
 leakage): split cronológico, walk-forward validation con ventana deslizante, y
 comparación real entre un modelo estadístico clásico (SARIMA) y Prophet.
@@ -76,3 +78,22 @@ pronósticos más lejanos son menos confiables — visible en
 Ver `results/summary_metrics.json` para las métricas completas y
 `results/figuras/` para las gráficas (`sarima_vs_actual.png`,
 `prophet_vs_actual.png`, `naive_vs_actual.png`, `error_by_horizon.png`).
+
+## Documentación
+
+- [docs/index.html](docs/index.html): página de presentación con el diagrama interactivo del pipeline.
+- [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): módulos, flujo de datos y decisiones de diseño.
+- [CHANGELOG.md](CHANGELOG.md): historial de versiones.
+
+## Pruebas
+
+```bash
+pip install pytest
+python -m pytest tests
+```
+
+GitHub Actions las corre en cada push.
+
+## Licencia
+
+[MIT](LICENSE)
