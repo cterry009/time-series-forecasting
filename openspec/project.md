@@ -1,7 +1,7 @@
 # time-series-forecasting
 
 - **Área:** `personal`
-- **Ruta local:** `C:\Users\cterr\Proyectos\personal\time-series-forecasting`
+- **Ruta local:** raíz de este repositorio (`personal/time-series-forecasting` dentro de la carpeta de proyectos)
 - **Stack:** Python
 - **Instrucciones para agentes:** [`AGENTS.md`](../AGENTS.md) (enlazado también desde [`CLAUDE.md`](../CLAUDE.md))
 
