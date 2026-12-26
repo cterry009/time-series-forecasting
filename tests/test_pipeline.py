@@ -54,3 +54,42 @@ def test_metricas_valores_conocidos():
     assert m["MAE"] == pytest.approx(15.0)
     assert m["RMSE"] == pytest.approx(np.sqrt((100 + 400) / 2))
     assert m["MAPE"] == pytest.approx(10.0)
+
+def test_split_no_overlap():
+    s = serie(60)
+    for frac in (0.1, 0.2, 0.33):
+        train, test = chronological_split(s, test_fraction=frac)
+        assert len(train) > 0 and len(test) > 0
+        assert set(train.index).isdisjoint(test.index)
+        assert train.index.max() < test.index.min()
+
+
+def test_walk_forward_no_future_data(monkeypatch):
+    import models
+
+    entrenamientos = []
+
+    class SarimaxDoble:
+        def __init__(self, endog, *args, **kwargs):
+            entrenamientos.append(endog)
+
+        def fit(self, *args, **kwargs):
+            return self
+
+        def forecast(self, steps):
+            return pd.Series(np.zeros(steps))
+
+    monkeypatch.setattr(models, "SARIMAX", SarimaxDoble)
+
+    s = serie(48)
+    horizon, paso = 6, 6
+    df = models.walk_forward_validation(s, initial_train_size=24, horizon=horizon, step=paso)
+
+    assert len(entrenamientos) == (48 - 24 - horizon) // paso + 1
+    for i, train in enumerate(entrenamientos):
+        primero_pronosticado = s.index[len(train)]
+        assert train.index.max() < primero_pronosticado
+        assert train.equals(s.iloc[: len(train)])
+        # lo que se compara contra el pronóstico es justo lo que viene después del train
+        assert df["actual"].iloc[i * horizon] == s.iloc[len(train)]
+    assert [len(t) for t in entrenamientos] == sorted(len(t) for t in entrenamientos)
